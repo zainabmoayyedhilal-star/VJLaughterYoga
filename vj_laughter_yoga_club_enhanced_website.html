@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VJ Laughter Yoga Club — Unleash Joy &amp; Relieve Stress</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration for Brand Colors & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#F37021',
+              orangeHover: '#D95D14',
+              orangeLight: '#FFF1E8',
+              cream: '#FFFDF5',
+              creamDark: '#F7F3E3',
+              charcoal: '#222222',
+              muted: '#59554C',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(34, 34, 34, 0.06)',
+            'orange-glow': '0 12px 28px -6px rgba(243, 112, 33, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle animations & utilities */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 28s linear infinite;
+    }
+    .arch-card {
+      border-radius: 9999px 9999px 1.25rem 1.25rem;
+    }
+    /* Custom scrollbar for clean polish */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F37021;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-orange selection:text-white overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-orange-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-brand-orange flex items-center justify-center text-white font-heading font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+            VJ
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-brand-charcoal leading-none">
+              VJ Laughter Yoga
+            </span>
+            <span class="text-xs font-medium text-brand-orange tracking-wide uppercase mt-1">
+              Joy • Breath • Community
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-brand-muted">
+          <a href="#about" class="hover:text-brand-orange transition-colors">About</a>
+          <a href="#benefits" class="hover:text-brand-orange transition-colors">Benefits</a>
+          <a href="#club-schedule" class="hover:text-brand-orange transition-colors">Club &amp; Schedule</a>
+          <a href="#who-its-for" class="hover:text-brand-orange transition-colors">Who It's For</a>
+          <a href="#media-reviews" class="hover:text-brand-orange transition-colors">Media &amp; Reviews</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#join-us" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-heading font-semibold text-sm shadow-orange-glow transition-all duration-200 hover:-translate-y-0.5">
+            Join Free Session
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-brand-charcoal hover:bg-brand-orangeLight transition-colors focus:outline-none">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-orange-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-orangeLight hover:text-brand-orange">About Laughter Yoga</a>
+      <a href="#benefits" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-orangeLight hover:text-brand-orange">Health Benefits</a>
+      <a href="#club-schedule" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-orangeLight hover:text-brand-orange">Club &amp; Weekly Schedule</a>
+      <a href="#who-its-for" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-orangeLight hover:text-brand-orange">Who It's For</a>
+      <a href="#media-reviews" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-orangeLight hover:text-brand-orange">Media &amp; Reviews</a>
+      <div class="pt-2">
+        <a href="#join-us" class="mobile-link block w-full text-center px-5 py-3.5 rounded-full bg-brand-orange text-white font-heading font-bold shadow-orange-glow">
+          Join Free Session
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. IMPACTFUL HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-brand-charcoal text-white">
+      <!-- Background Hero Image with Warm Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1920&q=85" 
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/222222/F37021?text=VJ+Laughter+Yoga+Community';"
+          alt="Joyful group laughing together outdoors" 
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal/95 via-brand-charcoal/75 to-brand-charcoal/40"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+        <div class="max-w-3xl">
+          <!-- Floating Social Proof Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 mb-6">
+            <span class="flex h-2.5 w-2.5 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-orange"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-orange-100">
+              10,000+ Smiles Shared • Daily Live Online &amp; Park Sessions
+            </span>
+          </div>
+
+          <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] text-white mb-6">
+            Unleash Joy, Relieve Stress, and Connect Through <span class="text-brand-orange">Laughter Yoga</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-9 max-w-2xl">
+            No jokes, no comedy, no flexibility required. Experience the science-backed blend of unconditional group laughter and deep yogic breathing (Pranayama) that transforms your mood in minutes.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#join-us" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-heading font-bold text-base sm:text-lg shadow-orange-glow transition-all duration-200 hover:-translate-y-0.5">
+              <span>Join a Free Online Session</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#benefits" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-heading font-semibold text-base sm:text-lg transition-all duration-200">
+              Explore Benefits
+            </a>
+          </div>
+
+          <!-- Quick Trust Metrics -->
+          <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+            <div>
+              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-orange">100%</p>
+              <p class="text-xs sm:text-sm text-gray-300 mt-0.5">Free Community Club</p>
+            </div>
+            <div>
+              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-white">30 Min</p>
+              <p class="text-xs sm:text-sm text-gray-300 mt-0.5">Daily Energy Boost</p>
+            </div>
+            <div>
+              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-white">4.9 ★</p>
+              <p class="text-xs sm:text-sm text-gray-300 mt-0.5">Member Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT LAUGHTER YOGA & BENEFITS GRID ==================== -->
+    <section id="about" class="py-20 sm:py-28 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Intro Header -->
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-4">
+            About Laughter Yoga
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal tracking-tight mb-6">
+            Everyone Can Laugh Without a Reason
+          </h2>
+          <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-6">
+            Founded on the scientific discovery that <strong class="text-brand-charcoal font-semibold">the body cannot differentiate between simulated and genuine laughter</strong>, Laughter Yoga (Hasya Yoga) combines playful eye-contact exercises with deep diaphragmatic breathing.
+          </p>
+          <p class="text-base text-brand-muted leading-relaxed">
+            Initiated as a physical exercise in a group, simulated laughter quickly turns into real, contagious joy—flooding your brain with happy hormones while delivering a complete oxygen boost to your body.
+          </p>
+        </div>
+
+        <!-- 6-Card Benefits Grid -->
+        <div id="benefits" class="pt-4">
+          <div class="text-center mb-12">
+            <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-charcoal">
+              Science-Backed Benefits of Laughter Yoga
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            
+            <!-- Benefit 1 -->
+            <div class="bg-white rounded-3xl p-8 border border-orange-100/80 shadow-soft hover:-translate-y-1.5 hover:border-brand-orange/40 transition-all duration-300">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl text-brand-charcoal mb-3">
+                Boosts Mood &amp; Endorphins
+              </h4>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                Triggers an immediate release of endorphins, dopamine, and serotonin—nature's feel-good neurotransmitters that elevate your mood within minutes.
+              </p>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div class="bg-white rounded-3xl p-8 border border-orange-100/80 shadow-soft hover:-translate-y-1.5 hover:border-brand-orange/40 transition-all duration-300">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl text-brand-charcoal mb-3">
+                Relieves Stress &amp; Cortisol
+              </h4>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                Rapidly lowers serum cortisol and epinephrine levels, melting away physical muscle tension, anxiety, and mental burnout.
+              </p>
+            </div>
+
+            <!-- Benefit 3 -->
+            <div class="bg-white rounded-3xl p-8 border border-orange-100/80 shadow-soft hover:-translate-y-1.5 hover:border-brand-orange/40 transition-all duration-300">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl text-brand-charcoal mb-3">
+                Strengthens Immune System
+              </h4>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                Increases anti-viral antibodies (Immunoglobulin A) and activates natural killer T-cells to keep your body resilient year-round.
+              </p>
+            </div>
+
+            <!-- Benefit 4 -->
+            <div class="bg-white rounded-3xl p-8 border border-orange-100/80 shadow-soft hover:-translate-y-1.5 hover:border-brand-orange/40 transition-all duration-300">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl text-brand-charcoal mb-3">
+                Improves Cardiovascular Health
+              </h4>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                10 minutes of hearty laughter equals 30 minutes on a rowing machine—boosting blood circulation, lung capacity, and healthy blood pressure.
+              </p>
+            </div>
+
+            <!-- Benefit 5 -->
+            <div class="bg-white rounded-3xl p-8 border border-orange-100/80 shadow-soft hover:-translate-y-1.5 hover:border-brand-orange/40 transition-all duration-300">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl text-brand-charcoal mb-3">
+                Builds Social Connection
+              </h4>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                Dissolves loneliness and shyness effortlessly. Shared laughter creates instant warmth, empathy, and lifelong friendships across ages.
+              </p>
+            </div>
+
+            <!-- Benefit 6 -->
+            <div class="bg-white rounded-3xl p-8 border border-orange-100/80 shadow-soft hover:-translate-y-1.5 hover:border-brand-orange/40 transition-all duration-300">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl text-brand-charcoal mb-3">
+                Enhances Workplace Productivity
+              </h4>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                Fresh oxygen to the brain sharpens focus, boosts creative problem-solving, and fosters upbeat, resilient team morale.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ARCHED COMMUNITY GALLERY & INTERACTIVE 'HO HO HA HA HA' ==================== -->
+    <section class="bg-brand-orange text-white py-20 sm:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Arched Photo Gallery Showcase (5-Arch Signature Strip) -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight mb-3">
+            Pure, Unfiltered Joy in Every Session
+          </h2>
+          <p class="text-orange-100 text-base sm:text-lg">
+            From sunrise park circles to energetic Zoom rooms, see what happens when strangers laugh together.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 mb-16">
+          <!-- Arch 1 -->
+          <div class="arch-card overflow-hidden bg-orange-200 aspect-[3/4] shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/400x530/FFF1E8/F37021?text=Joyful+Friends';"
+              alt="Friends laughing together" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <!-- Arch 2 -->
+          <div class="arch-card overflow-hidden bg-orange-200 aspect-[3/4] shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/400x530/FFF1E8/F37021?text=Community+Smile';"
+              alt="Women sharing a hearty laugh" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <!-- Arch 3 -->
+          <div class="arch-card overflow-hidden bg-orange-200 aspect-[3/4] shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/400x530/FFF1E8/F37021?text=Group+Energy';"
+              alt="Group circle smiling" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <!-- Arch 4 -->
+          <div class="arch-card overflow-hidden bg-orange-200 aspect-[3/4] shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/400x530/FFF1E8/F37021?text=Team+Joy';"
+              alt="Team laughing during workshop" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <!-- Arch 5 -->
+          <div class="hidden lg:block arch-card overflow-hidden bg-orange-200 aspect-[3/4] shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&w=600&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/400x530/FFF1E8/F37021?text=Family+Happiness';"
+              alt="Family laughing outdoors" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        </div>
+
+        <!-- Interactive 'HO HO HA HA HA' 15-Second Laughter Rhythm Visualizer -->
+        <div class="bg-white text-brand-charcoal rounded-3xl p-8 sm:p-12 shadow-2xl max-w-4xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Left Interactive Spiral Ring -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div id="rhythm-ring" class="relative w-60 h-60 sm:w-64 sm:h-64 rounded-full bg-brand-orange flex items-center justify-center shadow-orange-glow transition-transform duration-300">
+                <!-- Rotating Circular SVG Text centered cleanly inside the orange ring band -->
+                <svg class="w-full h-full animate-spin-slow" viewBox="0 0 200 200">
+                  <defs>
+                    <path id="circlePath" d="M 100, 100 m -81, 0 a 81,81 0 1,1 162,0 a 81,81 0 1,1 -162,0" />
+                  </defs>
+                  <text fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="3.3" dominant-baseline="central" font-family="Plus Jakarta Sans, sans-serif">
+                    <textPath href="#circlePath" startOffset="0%">
+                      HO HO • HA HA HA • HO HO • HA HA HA •
+                    </textPath>
+                  </text>
+                </svg>
+
+                <!-- Center Live Chant Display (sized so it never overlaps the outer SVG text band) -->
+                <div class="absolute inset-12 rounded-full bg-white flex flex-col items-center justify-center text-center p-3 shadow-inner">
+                  <span id="chant-label" class="font-heading font-extrabold text-lg sm:text-xl text-brand-orange tracking-tight leading-tight">
+                    READY?
+                  </span>
+                  <span id="breath-cue" class="text-[11px] font-medium text-brand-muted mt-1 leading-tight">
+                    Tap button to start
+                  </span>
+                  <span id="timer-badge" class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-[11px]">
+                    15s Rhythm
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Instructions & Controls -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-3">
+                Interactive Breath &amp; Chant Warm-Up
+              </span>
+              <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-charcoal mb-3">
+                Try the Signature “Ho Ho, Ha Ha Ha!” Rhythm
+              </h3>
+              <p class="text-brand-muted text-sm sm:text-base leading-relaxed mb-6">
+                In Laughter Yoga, we clap 1-2, 1-2-3 while chanting <strong class="text-brand-charcoal">“HO HO, HA HA HA!”</strong> from the diaphragm. This stimulates acupressure points in your palms and empties stale air from your lungs.
+              </p>
+
+              <!-- 5-Beat Visual Dots -->
+              <div class="flex items-center justify-center lg:justify-start gap-2.5 mb-6" aria-label="Rhythm beat indicators">
+                <div id="beat-0" class="w-11 h-11 rounded-xl bg-brand-creamDark border border-orange-200 flex items-center justify-center font-heading font-bold text-xs text-brand-muted transition-all">HO</div>
+                <div id="beat-1" class="w-11 h-11 rounded-xl bg-brand-creamDark border border-orange-200 flex items-center justify-center font-heading font-bold text-xs text-brand-muted transition-all">HO</div>
+                <div class="w-1.5 h-1.5 rounded-full bg-orange-300"></div>
+                <div id="beat-2" class="w-11 h-11 rounded-xl bg-brand-creamDark border border-orange-200 flex items-center justify-center font-heading font-bold text-xs text-brand-muted transition-all">HA</div>
+                <div id="beat-3" class="w-11 h-11 rounded-xl bg-brand-creamDark border border-orange-200 flex items-center justify-center font-heading font-bold text-xs text-brand-muted transition-all">HA</div>
+                <div id="beat-4" class="w-11 h-11 rounded-xl bg-brand-creamDark border border-orange-200 flex items-center justify-center font-heading font-bold text-xs text-brand-muted transition-all">HA!</div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                <button id="start-rhythm-btn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-heading font-bold text-sm sm:text-base shadow-orange-glow transition-all cursor-pointer">
+                  ▶ Start 15-Second Laughter Rhythm
+                </button>
+                <button id="stop-rhythm-btn" type="button" class="hidden w-full sm:w-auto px-6 py-3.5 rounded-full bg-gray-100 hover:bg-gray-200 text-brand-charcoal font-heading font-semibold text-sm transition-all cursor-pointer">
+                  Stop
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. VJ LAUGHTER YOGA CLUB & INTERACTIVE SCHEDULE ==================== -->
+    <section id="club-schedule" class="py-20 sm:py-28 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Club Mission Header -->
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-4">
+            VJ Laughter Yoga Club
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal tracking-tight mb-5">
+            Your Daily Dose of Joyful Community
+          </h2>
+          <p class="text-base sm:text-lg text-brand-muted leading-relaxed">
+            VJ Laughter Yoga Club is a welcoming, non-judgmental space where people from all walks of life gather online and in local parks to recharge their energy, release stress, and start or end the day with a genuine smile.
+          </p>
+        </div>
+
+        <!-- Interactive Day-of-Week Schedule Selector -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-orange-100 shadow-soft mb-20">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+            <div>
+              <h3 class="font-heading font-bold text-2xl text-brand-charcoal">
+                Weekly Live Session Schedule
+              </h3>
+              <p class="text-sm text-brand-muted mt-1">
+                Select a day below to view live Online (Zoom) and In-Person Park sessions.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full self-start md:self-auto">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> All Community Sessions Are Free
+            </span>
+          </div>
+
+          <!-- Day Pills -->
+          <div id="day-tabs" class="grid grid-cols-7 gap-1.5 sm:gap-3 mb-8" role="tablist" aria-label="Days of the week">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Active Day Session Cards Container -->
+          <div id="schedule-display" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- 'How Do We Do It?' 4-Step Process Cards -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-brand-orange">
+              The 4 Pillars of Every Session
+            </span>
+            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-charcoal mt-2">
+              How Do We Do It?
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-white rounded-3xl p-7 border border-orange-100 shadow-soft relative">
+              <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-heading font-extrabold text-sm flex items-center justify-center mb-5">
+                01
+              </div>
+              <h4 class="font-heading font-bold text-lg text-brand-charcoal mb-2">
+                Warm-Up &amp; Clapping
+              </h4>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Gentle stretching paired with rhythmic 1-2, 1-2-3 clapping and “Ho Ho, Ha Ha Ha” chanting to awaken energy pathways.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-3xl p-7 border border-orange-100 shadow-soft relative">
+              <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-heading font-extrabold text-sm flex items-center justify-center mb-5">
+                02
+              </div>
+              <h4 class="font-heading font-bold text-lg text-brand-charcoal mb-2">
+                Deep Yogic Breathing
+              </h4>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Pranayama breathwork between laughter rounds flushes stale carbon dioxide and floods your cells with fresh oxygen.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white rounded-3xl p-7 border border-orange-100 shadow-soft relative">
+              <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-heading font-extrabold text-sm flex items-center justify-center mb-5">
+                03
+              </div>
+              <h4 class="font-heading font-bold text-lg text-brand-charcoal mb-2">
+                Childlike Playfulness
+              </h4>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Guided imaginative exercises (like Greeting Laughter &amp; Milkshake Laughter) melt adult inhibitions into genuine giggles.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-white rounded-3xl p-7 border border-orange-100 shadow-soft relative">
+              <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-heading font-extrabold text-sm flex items-center justify-center mb-5">
+                04
+              </div>
+              <h4 class="font-heading font-bold text-lg text-brand-charcoal mb-2">
+                Laughter Meditation
+              </h4>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                A blissful finale of unstructured free-flowing laughter followed by peaceful grounding silence and gratitude.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. 'WHO PROVIDES?' SPOTLIGHT & 'WHERE DO WE DO IT?' ==================== -->
+    <section class="py-20 sm:py-28 bg-white border-y border-orange-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Facilitator Spotlight Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-24">
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
+              <img 
+                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=85" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/FFF1E8/F37021?text=Certified+Laughter+Yoga+Facilitator';"
+                alt="Certified Laughter Yoga Leader smiling warmly" 
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-lg">
+                <p class="font-heading font-bold text-sm text-brand-charcoal">Certified Laughter Yoga Leaders</p>
+                <p class="text-xs text-brand-orange font-medium">Accredited by Laughter Yoga International</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-4">
+              Who Provides?
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-charcoal tracking-tight mb-5">
+              Guided by Certified, Compassionate Laughter Leaders
+            </h2>
+            <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-6">
+              Every VJ Laughter Yoga session is led by certified Laughter Yoga Leaders and Wellness Facilitators trained in safe breathwork pacing, inclusive group dynamics, and joyful facilitation.
+            </p>
+            <ul class="space-y-3.5 mb-8">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-orangeLight text-brand-orange flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-brand-charcoal"><strong>Beginner-Friendly Guidance:</strong> Clear step-by-step cues so first-timers feel comfortable immediately.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-orangeLight text-brand-orange flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-brand-charcoal"><strong>Adaptive &amp; Accessible:</strong> Can be practiced standing or seated—ideal for all fitness levels and ages.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-orangeLight text-brand-orange flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-brand-charcoal"><strong>Corporate &amp; Institutional Specialists:</strong> Customized stress-busting workshops for companies, schools, and senior homes.</span>
+              </li>
+            </ul>
+            <a href="#join-us" class="inline-flex items-center gap-2 font-heading font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
+              <span>Book a Facilitator for Your Organization</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 'Where Do We Do It?' Online vs Offline Comparison -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-brand-orange">
+              Flexible Formats
+            </span>
+            <h3 class="font-heading font-extrabold text-2xl sm:text-4xl text-brand-charcoal mt-2">
+              Where Do We Do It?
+            </h3>
+            <p class="text-brand-muted mt-3">
+              Join from the comfort of your living room or meet us outdoors under the open sky.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Online Card -->
+            <div class="bg-brand-cream rounded-3xl p-8 sm:p-10 border border-orange-100 shadow-soft flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span class="px-3.5 py-1 rounded-full bg-white text-brand-orange font-heading font-bold text-xs border border-orange-200">
+                    ONLINE • LIVE ZOOM
+                  </span>
+                </div>
+                <h4 class="font-heading font-bold text-2xl text-brand-charcoal mb-3">
+                  Global Virtual Laughter Club
+                </h4>
+                <p class="text-brand-muted leading-relaxed mb-6">
+                  Connect with a vibrant global family from home, office, or while traveling. Seeing dozens of smiling faces on your screen makes laughter instantly contagious!
+                </p>
+              </div>
+              <div class="pt-5 border-t border-orange-200/60 flex items-center justify-between text-sm">
+                <span class="font-semibold text-brand-charcoal">Zero commute • Morning &amp; Evening slots</span>
+                <a href="#join-us" class="font-heading font-bold text-brand-orange hover:underline">Get Zoom Link →</a>
+              </div>
+            </div>
+
+            <!-- Offline Card -->
+            <div class="bg-brand-cream rounded-3xl p-8 sm:p-10 border border-orange-100 shadow-soft flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-brand-charcoal text-white flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <span class="px-3.5 py-1 rounded-full bg-white text-brand-charcoal font-heading font-bold text-xs border border-gray-200">
+                    OFFLINE • IN-PERSON
+                  </span>
+                </div>
+                <h4 class="font-heading font-bold text-2xl text-brand-charcoal mb-3">
+                  Parks, Studios &amp; Corporate Venues
+                </h4>
+                <p class="text-brand-muted leading-relaxed mb-6">
+                  Experience fresh morning air and energetic outdoor circles in local community parks, wellness centers, and custom on-site corporate wellness events.
+                </p>
+              </div>
+              <div class="pt-5 border-t border-orange-200/60 flex items-center justify-between text-sm">
+                <span class="font-semibold text-brand-charcoal">Weekend Park Meetups &amp; Workshops</span>
+                <a href="#join-us" class="font-heading font-bold text-brand-orange hover:underline">Find Location →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 7. 'WHO CAN JOIN?' & 5-STEP JOURNEY ==================== -->
+    <section id="who-its-for" class="py-20 sm:py-28 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- 6 Audience Visual Cards -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-4">
+            Inclusive For All Ages
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-charcoal tracking-tight">
+            Who Can Join Laughter Yoga?
+          </h2>
+          <p class="text-brand-muted mt-3">
+            If you can breathe and smile, you belong here. No prior yoga experience needed.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 mb-24">
+          <!-- Audience 1: Seniors -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-soft group hover:-translate-y-1 transition-all">
+            <div class="aspect-square overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=500&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF1E8/F37021?text=Seniors';"
+                alt="Happy seniors laughing" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 text-center">
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-charcoal">Seniors</h4>
+              <p class="text-xs text-brand-muted mt-1">Vitality &amp; companionship</p>
+            </div>
+          </div>
+
+          <!-- Audience 2: Corporate Teams -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-soft group hover:-translate-y-1 transition-all">
+            <div class="aspect-square overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF1E8/F37021?text=Corporate+Teams';"
+                alt="Corporate professionals smiling" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 text-center">
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-charcoal">Corporate Teams</h4>
+              <p class="text-xs text-brand-muted mt-1">Stress relief &amp; bonding</p>
+            </div>
+          </div>
+
+          <!-- Audience 3: Families & Kids -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-soft group hover:-translate-y-1 transition-all">
+            <div class="aspect-square overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF1E8/F37021?text=Families+%26+Kids';"
+                alt="Family and kids laughing" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 text-center">
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-charcoal">Families &amp; Kids</h4>
+              <p class="text-xs text-brand-muted mt-1">Screen-free shared joy</p>
+            </div>
+          </div>
+
+          <!-- Audience 4: Students -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-soft group hover:-translate-y-1 transition-all">
+            <div class="aspect-square overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF1E8/F37021?text=Students';"
+                alt="College students smiling together" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 text-center">
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-charcoal">Students</h4>
+              <p class="text-xs text-brand-muted mt-1">Exam calm &amp; mental clarity</p>
+            </div>
+          </div>
+
+          <!-- Audience 5: Wellness Seekers -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-soft group hover:-translate-y-1 transition-all">
+            <div class="aspect-square overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF1E8/F37021?text=Wellness+Seekers';"
+                alt="Wellness practitioner outdoors" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 text-center">
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-charcoal">Wellness Seekers</h4>
+              <p class="text-xs text-brand-muted mt-1">Holistic mind-body balance</p>
+            </div>
+          </div>
+
+          <!-- Audience 6: Community Groups -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-soft group hover:-translate-y-1 transition-all">
+            <div class="aspect-square overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF1E8/F37021?text=Community+Groups';"
+                alt="Community group celebrating" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 text-center">
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-charcoal">Community Groups</h4>
+              <p class="text-xs text-brand-muted mt-1">Neighborhood positivity</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 'How It Works' 5-Step Journey Timeline -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-orange-100 shadow-soft">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-brand-orange">
+              Your First Session Experience
+            </span>
+            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-charcoal mt-2">
+              How a 30-Minute Session Works
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <!-- Step 1 -->
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-brand-cream border border-orange-100">
+              <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm mb-4">
+                1
+              </div>
+              <h4 class="font-heading font-bold text-base text-brand-charcoal mb-1.5">Warm Welcome</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                Join Zoom or the park circle 5 minutes early and meet friendly fellow laughers.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-brand-cream border border-orange-100">
+              <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm mb-4">
+                2
+              </div>
+              <h4 class="font-heading font-bold text-base text-brand-charcoal mb-1.5">Clap &amp; Chant</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                Synchronize group rhythm with gentle stretches and “Ho Ho, Ha Ha Ha!” warm-ups.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-brand-cream border border-orange-100">
+              <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm mb-4">
+                3
+              </div>
+              <h4 class="font-heading font-bold text-base text-brand-charcoal mb-1.5">Playful Exercises</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                Fun, zero-pressure laughter prompts paired with deep Pranayama inhales.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-brand-cream border border-orange-100">
+              <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm mb-4">
+                4
+              </div>
+              <h4 class="font-heading font-bold text-base text-brand-charcoal mb-1.5">Laughter Flow</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                Let contagious belly laughter flow naturally as endorphins peak across the group.
+              </p>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-brand-cream border border-orange-100 sm:col-span-2 lg:col-span-1">
+              <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm mb-4">
+                5
+              </div>
+              <h4 class="font-heading font-bold text-base text-brand-charcoal mb-1.5">Calm Grounding</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                Close with soothing slow breaths, leaving you energized, light, and stress-free.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 8. MEDIA REPORTS & VERIFIED TESTIMONIALS ==================== -->
+    <section id="media-reviews" class="py-20 sm:py-28 bg-brand-orange text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 text-white font-heading font-bold text-xs uppercase tracking-wider mb-4">
+            In The Spotlight &amp; Member Love
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+            Media Reports and Reviews
+          </h2>
+          <p class="text-orange-100 mt-3 text-base sm:text-lg">
+            Featured in leading wellness publications and loved by hundreds of daily participants.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left 7 Cols: Clickable Press Clippings Showcase -->
+          <div class="lg:col-span-7 space-y-5">
+            <h3 class="font-heading font-bold text-xl text-white/95 mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+              <span>Featured Press Clippings (Click to Read)</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <!-- Press Card 1 -->
+              <button type="button" onclick="openPressModal(0)" class="text-left bg-brand-cream text-brand-charcoal rounded-2xl p-5 shadow-xl hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between cursor-pointer group">
+                <div>
+                  <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-3">
+                    <span class="font-heading font-extrabold text-xs uppercase tracking-wider text-brand-orange">The Daily Chronicle</span>
+                    <span class="text-[11px] text-gray-500">Feature</span>
+                  </div>
+                  <h4 class="font-heading font-bold text-base leading-snug mb-2 group-hover:text-brand-orange transition-colors">
+                    “How VJ Laughter Yoga Club is Turning Morning Stress Into Pure Joy”
+                  </h4>
+                  <p class="text-xs text-brand-muted line-clamp-3 leading-relaxed">
+                    Over 200 residents gather weekly both online and in neighborhood parks to practice therapeutic laughter...
+                  </p>
+                </div>
+                <span class="mt-4 inline-flex items-center text-xs font-heading font-bold text-brand-orange">
+                  Read Clipping →
+                </span>
+              </button>
+
+              <!-- Press Card 2 (Highlighted Center Clipping) -->
+              <button type="button" onclick="openPressModal(1)" class="text-left bg-white text-brand-charcoal rounded-2xl p-5 shadow-2xl ring-2 ring-white/80 hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between cursor-pointer group">
+                <div>
+                  <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-3">
+                    <span class="font-heading font-extrabold text-xs uppercase tracking-wider text-brand-orange">Wellness Today</span>
+                    <span class="text-[11px] font-semibold bg-brand-orangeLight text-brand-orange px-2 py-0.5 rounded-full">Cover Story</span>
+                  </div>
+                  <h4 class="font-heading font-bold text-base leading-snug mb-2 group-hover:text-brand-orange transition-colors">
+                    “The Science of Hasya Yoga: 20 Minutes of Laughter Equals a Cardio Workout”
+                  </h4>
+                  <p class="text-xs text-brand-muted line-clamp-3 leading-relaxed">
+                    Medical experts and VJ Laughter Yoga facilitators explain how rhythmic breathing lowers cortisol rapidly...
+                  </p>
+                </div>
+                <span class="mt-4 inline-flex items-center text-xs font-heading font-bold text-brand-orange">
+                  Read Clipping →
+                </span>
+              </button>
+
+              <!-- Press Card 3 -->
+              <button type="button" onclick="openPressModal(2)" class="text-left bg-brand-cream text-brand-charcoal rounded-2xl p-5 shadow-xl hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between cursor-pointer group">
+                <div>
+                  <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-3">
+                    <span class="font-heading font-extrabold text-xs uppercase tracking-wider text-brand-orange">Metro Life</span>
+                    <span class="text-[11px] text-gray-500">Spotlight</span>
+                  </div>
+                  <h4 class="font-heading font-bold text-base leading-snug mb-2 group-hover:text-brand-orange transition-colors">
+                    “Corporate Teams Embrace Laughter Sessions to Beat Remote Burnout”
+                  </h4>
+                  <p class="text-xs text-brand-muted line-clamp-3 leading-relaxed">
+                    HR leaders report higher team morale and sharper focus after hosting weekly VJ Laughter Yoga breaks...
+                  </p>
+                </div>
+                <span class="mt-4 inline-flex items-center text-xs font-heading font-bold text-brand-orange">
+                  Read Clipping →
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Verified Member Testimonials -->
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="font-heading font-bold text-xl text-white/95 mb-4 flex items-center gap-2">
+              <span>★★★★★</span>
+              <span>Member Stories</span>
+            </h3>
+
+            <!-- Testimonial 1 -->
+            <div class="bg-white text-brand-charcoal rounded-2xl p-5 shadow-lg flex items-start gap-4">
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/100x100/F37021/FFFFFF?text=AS';"
+                alt="Ananya Sharma" 
+                class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-brand-orange"
+              />
+              <div>
+                <p class="text-sm text-brand-charcoal leading-relaxed italic">
+                  “I joined the morning Zoom club feeling overwhelmed by work stress. Within 15 minutes I was laughing till my cheeks hurt—and slept better than I have in months!”
+                </p>
+                <p class="font-heading font-bold text-xs text-brand-orange mt-2">
+                  Ananya Sharma • Product Manager
+                </p>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="bg-white text-brand-charcoal rounded-2xl p-5 shadow-lg flex items-start gap-4">
+              <img 
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/100x100/F37021/FFFFFF?text=RK';"
+                alt="Rajesh Kulkarni" 
+                class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-brand-orange"
+              />
+              <div>
+                <p class="text-sm text-brand-charcoal leading-relaxed italic">
+                  “At 64, VJ Laughter Yoga Club has become the highlight of my week. My breathing feels deeper, my blood pressure is steady, and I've made wonderful friends.”
+                </p>
+                <p class="font-heading font-bold text-xs text-brand-orange mt-2">
+                  Rajesh Kulkarni • Retired Educator
+                </p>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="bg-white text-brand-charcoal rounded-2xl p-5 shadow-lg flex items-start gap-4">
+              <img 
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/100x100/F37021/FFFFFF?text=PM';"
+                alt="Priya Menon" 
+                class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-brand-orange"
+              />
+              <div>
+                <p class="text-sm text-brand-charcoal leading-relaxed italic">
+                  “We booked VJ Laughter Yoga for our 80-person company offsite. Even the most skeptical engineers ended up laughing uncontrollably!”
+                </p>
+                <p class="font-heading font-bold text-xs text-brand-orange mt-2">
+                  Priya Menon • HR Director
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. HIGH-CONVERTING 'JOIN US ONLINE' REGISTRATION & FOOTER ==================== -->
+    <section id="join-us" class="py-20 sm:py-28 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-white rounded-3xl shadow-xl border border-orange-100 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Left Form Column -->
+            <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-4">
+                Free Registration
+              </span>
+              <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-charcoal tracking-tight mb-3">
+                Join Us Online or In-Person
+              </h2>
+              <p class="text-brand-muted text-sm sm:text-base mb-8">
+                Reserve your free spot and receive the instant Zoom meeting link or park meetup details directly via WhatsApp and Email.
+              </p>
+
+              <!-- Registration Form -->
+              <form id="registration-form" class="space-y-5" novalidate>
+                <div>
+                  <label for="full-name" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                    Full Name <span class="text-brand-orange">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="full-name" 
+                    name="fullName" 
+                    required 
+                    placeholder="e.g., Aarav Patel" 
+                    class="w-full px-4 py-3.5 rounded-xl bg-brand-cream border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 outline-none transition-all text-brand-charcoal"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="phone" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                      Phone / WhatsApp Number <span class="text-brand-orange">*</span>
+                    </label>
+                    <input 
+                      type="tel" 
+                      id="phone" 
+                      name="phone" 
+                      required 
+                      placeholder="e.g., +91 98765 43210" 
+                      class="w-full px-4 py-3.5 rounded-xl bg-brand-cream border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 outline-none transition-all text-brand-charcoal"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="email" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                      Email Address <span class="text-brand-orange">*</span>
+                    </label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      name="email" 
+                      required 
+                      placeholder="e.g., aarav@example.com" 
+                      class="w-full px-4 py-3.5 rounded-xl bg-brand-cream border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 outline-none transition-all text-brand-charcoal"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="session-type" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                    Preferred Session Type
+                  </label>
+                  <select 
+                    id="session-type" 
+                    name="sessionType" 
+                    class="w-full px-4 py-3.5 rounded-xl bg-brand-cream border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 outline-none transition-all text-brand-charcoal"
+                  >
+                    <option value="Online Zoom Session (Free Daily Club)">Online Zoom Session (Free Daily Club)</option>
+                    <option value="In-Person Park Meetup (Weekend Morning)">In-Person Park Meetup (Weekend Morning)</option>
+                    <option value="Corporate / Organization Workshop">Corporate / Organization Workshop</option>
+                  </select>
+                </div>
+
+                <!-- Inline Validation Message Box -->
+                <div id="form-error" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                  Please enter your Full Name, Phone/WhatsApp number, and a valid Email address.
+                </div>
+
+                <button 
+                  type="submit" 
+                  class="w-full sm:w-auto px-9 py-4 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-heading font-bold text-base shadow-orange-glow transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                >
+                  Confirm Free Spot &amp; Get Link
+                </button>
+              </form>
+
+              <!-- Interactive Confirmation State (Hidden until submitted) -->
+              <div id="form-success" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 mt-4">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 font-bold text-xl">
+                    ✓
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-extrabold text-xl text-emerald-950">
+                      Welcome to VJ Laughter Yoga Club, <span id="confirmed-name">Friend</span>!
+                    </h3>
+                    <p class="text-sm text-emerald-800 mt-1.5 leading-relaxed">
+                      Your spot for <strong id="confirmed-type">Online Zoom Session</strong> is confirmed! We've sent your session pass and joining instructions to <strong id="confirmed-email"></strong> and WhatsApp (<strong id="confirmed-phone"></strong>).
+                    </p>
+                    <button type="button" id="reset-form-btn" class="mt-4 text-xs font-heading font-bold text-emerald-700 underline hover:text-emerald-900 cursor-pointer">
+                      Register another family member or friend
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Club Info & Address Card -->
+            <div class="lg:col-span-5 bg-brand-charcoal text-white p-8 sm:p-12 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-8">
+                  <div class="w-11 h-11 rounded-xl bg-brand-orange flex items-center justify-center text-white font-heading font-extrabold text-xl">
+                    VJ
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-bold text-lg text-white leading-tight">VJ Laughter Yoga Club</h3>
+                    <p class="text-xs text-orange-300">Spreading Unconditional Joy Daily</p>
+                  </div>
+                </div>
+
+                <div class="space-y-6 text-sm text-gray-300">
+                  <div>
+                    <p class="font-heading font-bold text-white uppercase tracking-wider text-xs mb-1.5">Club Address &amp; Park Hub</p>
+                    <p class="leading-relaxed">
+                      VJ Wellness &amp; Laughter Pavilion,<br />
+                      2nd Floor, Sunshine Community Plaza,<br />
+                      Koregaon Park Annexe, Pune, MH 411001
+                    </p>
+                  </div>
+
+                  <div>
+                    <p class="font-heading font-bold text-white uppercase tracking-wider text-xs mb-1.5">Direct Contact</p>
+                    <p>WhatsApp &amp; Phone: <span class="text-white font-medium">+91 98220 45678</span></p>
+                    <p class="mt-1">Email: <span class="text-white font-medium">hello@vjlaughteryoga.org</span></p>
+                  </div>
+
+                  <div>
+                    <p class="font-heading font-bold text-white uppercase tracking-wider text-xs mb-1.5">Daily Club Timings</p>
+                    <p>Morning Batch: 7:00 AM – 7:30 AM IST</p>
+                    <p class="mt-0.5">Evening Stress-Buster: 6:30 PM – 7:00 PM IST</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="pt-8 mt-8 border-t border-white/15">
+                <p class="text-xs text-gray-400 mb-3">Follow Our Daily Laughter Moments</p>
+                <div class="flex items-center gap-3">
+                  <a href="#join-us" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-orange flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="#join-us" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-orange flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                  </a>
+                  <a href="#join-us" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-orange flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-brand-charcoal text-gray-400 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p>© 2026 VJ Laughter Yoga Club. All rights reserved. Laugh Well, Live Well.</p>
+      <div class="flex items-center gap-6">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#club-schedule" class="hover:text-white transition-colors">Schedule</a>
+        <a href="#join-us" class="hover:text-white transition-colors">Join Free</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRESS CLIPPING PREVIEW MODAL ==================== -->
+  <div id="press-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-brand-charcoal rounded-3xl max-w-lg w-full p-7 sm:p-9 shadow-2xl relative animate-fadeIn">
+      <button type="button" onclick="closePressModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-brand-charcoal font-bold cursor-pointer">
+        ✕
+      </button>
+      <span id="modal-source" class="inline-block px-3 py-1 rounded-full bg-brand-orangeLight text-brand-orange font-heading font-bold text-xs uppercase tracking-wider mb-3">
+        Publication
+      </span>
+      <h3 id="modal-title" class="font-heading font-extrabold text-xl sm:text-2xl text-brand-charcoal leading-snug mb-4">
+        Headline
+      </h3>
+      <p id="modal-body" class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+        Article summary content.
+      </p>
+      <div class="flex flex-wrap items-center justify-between gap-6 pt-5 border-t border-gray-100">
+        <span class="text-xs text-gray-500">Archived Media Feature • VJ Laughter Yoga Club</span>
+        <a href="#join-us" onclick="closePressModal()" class="shrink-0 px-5 py-2.5 rounded-full bg-brand-orange text-white font-heading font-bold text-xs hover:bg-brand-orangeHover transition-colors">
+          Experience a Session
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // 1. Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Interactive 'Ho Ho Ha Ha Ha' 15-Second Laughter Rhythm Visualizer
+    const startRhythmBtn = document.getElementById('start-rhythm-btn');
+    const stopRhythmBtn = document.getElementById('stop-rhythm-btn');
+    const chantLabel = document.getElementById('chant-label');
+    const breathCue = document.getElementById('breath-cue');
+    const timerBadge = document.getElementById('timer-badge');
+    const rhythmRing = document.getElementById('rhythm-ring');
+
+    const beats = [
+      { text: 'HO!', cue: 'Clap Palms • Belly Pulse', index: 0 },
+      { text: 'HO!', cue: 'Clap Palms • Belly Pulse', index: 1 },
+      { text: 'HA!', cue: 'Open Arms • Exhale Joy', index: 2 },
+      { text: 'HA!', cue: 'Smile Wide • Exhale Joy', index: 3 },
+      { text: 'HA!!', cue: 'Big Laugh • Deep Inhale Next', index: 4 }
+    ];
+
+    let rhythmInterval = null;
+    let countdownInterval = null;
+    let beatStep = 0;
+    let secondsRemaining = 15;
+
+    function resetBeatHighlights() {
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`beat-${i}`);
+        el.classList.remove('bg-brand-orange', 'text-white', 'scale-110', 'shadow-md');
+        el.classList.add('bg-brand-creamDark', 'text-brand-muted');
+      }
+    }
+
+    function stopLaughterRhythm() {
+      clearInterval(rhythmInterval);
+      clearInterval(countdownInterval);
+      rhythmInterval = null;
+      countdownInterval = null;
+      resetBeatHighlights();
+      rhythmRing.classList.remove('scale-105');
+      chantLabel.textContent = 'GREAT JOB!';
+      breathCue.textContent = 'Take a deep breath in & smile';
+      timerBadge.textContent = '15s Rhythm';
+      startRhythmBtn.classList.remove('hidden');
+      startRhythmBtn.textContent = '↻ Repeat 15-Second Rhythm';
+      stopRhythmBtn.classList.add('hidden');
+    }
+
+    startRhythmBtn.addEventListener('click', () => {
+      if (rhythmInterval) return;
+
+      beatStep = 0;
+      secondsRemaining = 15;
+      startRhythmBtn.classList.add('hidden');
+      stopRhythmBtn.classList.remove('hidden');
+      timerBadge.textContent = `${secondsRemaining}s left`;
+
+      const triggerBeat = () => {
+        resetBeatHighlights();
+        const current = beats[beatStep % beats.length];
+        const activeDot = document.getElementById(`beat-${current.index}`);
+        activeDot.classList.remove('bg-brand-creamDark', 'text-brand-muted');
+        activeDot.classList.add('bg-brand-orange', 'text-white', 'scale-110', 'shadow-md');
+
+        chantLabel.textContent = current.text;
+        breathCue.textContent = current.cue;
+        rhythmRing.classList.toggle('scale-105');
+
+        beatStep++;
+      };
+
+      triggerBeat();
+      rhythmInterval = setInterval(triggerBeat, 600);
+
+      countdownInterval = setInterval(() => {
+        secondsRemaining--;
+        if (secondsRemaining <= 0) {
+          stopLaughterRhythm();
+        } else {
+          timerBadge.textContent = `${secondsRemaining}s left`;
+        }
+      }, 1000);
+    });
+
+    stopRhythmBtn.addEventListener('click', stopLaughterRhythm);
+
+    // 3. Interactive Day-of-Week Schedule Filter
+    const scheduleData = {
+      Mon: [
+        {
+          title: 'Morning Energy & Pranayama Laughter',
+          time: '7:00 AM – 7:30 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Led by VJ & Certified Leaders',
+          spots: 'Open to All • Free'
+        },
+        {
+          title: 'Evening Desk-Stress Buster',
+          time: '6:30 PM – 7:00 PM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Interactive Camera-On Circle',
+          spots: 'Open to All • Free'
+        }
+      ],
+      Tue: [
+        {
+          title: 'Sunrise Sunshine Laughter Club',
+          time: '7:00 AM – 7:30 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Focus: Deep Diaphragmatic Breath',
+          spots: 'Open to All • Free'
+        },
+        {
+          title: 'Mid-Week Joy & Gratitude Circle',
+          time: '6:30 PM – 7:00 PM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Led by Senior Facilitators',
+          spots: 'Open to All • Free'
+        }
+      ],
+      Wed: [
+        {
+          title: 'Hump-Day Happiness Boost',
+          time: '7:00 AM – 7:30 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Focus: Playful Laughter Games',
+          spots: 'Open to All • Free'
+        },
+        {
+          title: 'Evening Community Park Meetup',
+          time: '5:30 PM – 6:15 PM IST',
+          format: 'In-Person • Koregaon Park Lawn',
+          badgeColor: 'bg-emerald-100 text-emerald-800',
+          host: 'Outdoor Fresh Air Session',
+          spots: 'Walk-ins Welcome • Free'
+        }
+      ],
+      Thu: [
+        {
+          title: 'Morning Oxygen & Immunity Flow',
+          time: '7:00 AM – 7:30 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Led by VJ Laughter Team',
+          spots: 'Open to All • Free'
+        },
+        {
+          title: 'Corporate & Professionals Unwind',
+          time: '6:30 PM – 7:00 PM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Focus: Shoulder & Neck Release',
+          spots: 'Open to All • Free'
+        }
+      ],
+      Fri: [
+        {
+          title: 'Friday Freedom Laughter Celebration',
+          time: '7:00 AM – 7:30 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'High-Energy Clap & Laugh Flow',
+          spots: 'Open to All • Free'
+        },
+        {
+          title: 'TGIF Global Laughter Jam',
+          time: '6:30 PM – 7:10 PM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Members Joining Worldwide',
+          spots: 'Open to All • Free'
+        }
+      ],
+      Sat: [
+        {
+          title: 'Weekend Grand Park Laughter Circle',
+          time: '7:30 AM – 8:30 AM IST',
+          format: 'In-Person • Central Community Park',
+          badgeColor: 'bg-emerald-100 text-emerald-800',
+          host: 'Flagship Outdoor Meetup + Tea',
+          spots: 'Families & Kids Welcome'
+        },
+        {
+          title: 'Saturday Online Family Laughter Hour',
+          time: '10:30 AM – 11:15 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'All Generations Together',
+          spots: 'Open to All • Free'
+        }
+      ],
+      Sun: [
+        {
+          title: 'Sunday Soulful Laughter Meditation',
+          time: '8:00 AM – 8:45 AM IST',
+          format: 'Online via Zoom',
+          badgeColor: 'bg-brand-orangeLight text-brand-orange',
+          host: 'Extended Laughter + Guided Calm',
+          spots: 'Open to All • Free'
+        },
+        {
+          title: 'Sunday Evening Sunset Park Session',
+          time: '5:30 PM – 6:15 PM IST',
+          format: 'In-Person • Botanical Garden Amphitheater',
+          badgeColor: 'bg-emerald-100 text-emerald-800',
+          host: 'Community Gathering',
+          spots: 'Open to All • Free'
+        }
+      ]
+    };
+
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    let activeDay = 'Wed'; // Highlighted default day matching active energy
+
+    const dayTabsContainer = document.getElementById('day-tabs');
+    const scheduleDisplay = document.getElementById('schedule-display');
+
+    function renderSchedule() {
+      // Render Day Buttons
+      dayTabsContainer.innerHTML = days.map(day => {
+        const isActive = day === activeDay;
+        return `
+          <button 
+            type="button"
+            onclick="selectDay('${day}')"
+            class="py-3 px-2 rounded-2xl font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+              isActive 
+                ? 'bg-brand-orange text-white shadow-orange-glow scale-[1.03]' 
+                : 'bg-brand-cream text-brand-muted hover:bg-brand-orangeLight hover:text-brand-orange border border-orange-100'
+            }"
+          >
+            ${day}
+          </button>
+        `;
+      }).join('');
+
+      // Render Session Cards for Active Day
+      const sessions = scheduleData[activeDay] || [];
+      scheduleDisplay.innerHTML = sessions.map(session => `
+        <div class="rounded-2xl bg-brand-cream p-6 border border-orange-100 flex flex-col justify-between gap-5 hover:border-brand-orange/40 transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-heading font-bold ${session.badgeColor}">
+                ${session.format}
+              </span>
+              <span class="text-xs font-semibold text-brand-muted">${session.spots}</span>
+            </div>
+            <h4 class="font-heading font-bold text-lg sm:text-xl text-brand-charcoal mb-1.5">
+              ${session.title}
+            </h4>
+            <p class="text-sm font-semibold text-brand-orange mb-1">
+              🕒 ${session.time}
+            </p>
+            <p class="text-xs text-brand-muted">
+              ${session.host}
+            </p>
+          </div>
+          <div class="pt-4 border-t border-orange-200/60 flex items-center justify-between">
+            <span class="text-xs font-medium text-brand-charcoal">No experience needed</span>
+            <button 
+              type="button" 
+              onclick="reserveFromSchedule('${session.format.includes('Online') ? 'Online Zoom Session (Free Daily Club)' : 'In-Person Park Meetup (Weekend Morning)'}')"
+              class="px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-heading font-bold text-xs shadow-sm transition-all cursor-pointer"
+            >
+              Reserve Spot →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectDay(day) {
+      activeDay = day;
+      renderSchedule();
+    }
+
+    function reserveFromSchedule(preferredType) {
+      const sessionSelect = document.getElementById('session-type');
+      if (sessionSelect) {
+        sessionSelect.value = preferredType;
+      }
+      const joinSection = document.getElementById('join-us');
+      joinSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('full-name').focus();
+      }, 600);
+    }
+
+    // Initialize schedule on load
+    renderSchedule();
+
+    // 4. Press Clipping Modal Logic
+    const pressArticles = [
+      {
+        source: 'The Daily Chronicle • Community Wellness Feature',
+        title: '“How VJ Laughter Yoga Club is Turning Morning Stress Into Pure Joy”',
+        body: 'What began as a small neighborhood circle has blossomed into a thriving daily wellness movement. At VJ Laughter Yoga Club, participants of all ages gather for 30 minutes of rhythmic clapping, deep Pranayama breathing, and unconditional laughter—reporting dramatic improvements in sleep, mood, and daily energy.'
+      },
+      {
+        source: 'Wellness Today • Cover Story',
+        title: '“The Science of Hasya Yoga: 20 Minutes of Laughter Equals a Cardio Workout”',
+        body: 'Clinical studies show that simulated laughter triggers the exact same physiological benefits as spontaneous laughter. VJ Laughter Yoga facilitators guide members through gentle diaphragmatic exercises that oxygenate the bloodstream, lower cortisol, and strengthen natural immunity without strain.'
+      },
+      {
+        source: 'Metro Life • Workplace Spotlight',
+        title: '“Corporate Teams Embrace Laughter Sessions to Beat Remote Burnout”',
+        body: 'With hybrid work creating screen fatigue and isolation, progressive organizations are turning to VJ Laughter Yoga Club for interactive team workshops. Within minutes, camera-shy colleagues transform into an energized, connected team.'
+      }
+    ];
+
+    const pressModal = document.getElementById('press-modal');
+    function openPressModal(index) {
+      const article = pressArticles[index];
+      document.getElementById('modal-source').textContent = article.source;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-body').textContent = article.body;
+      pressModal.classList.remove('hidden');
+      pressModal.classList.add('flex');
+    }
+
+    function closePressModal() {
+      pressModal.classList.add('hidden');
+      pressModal.classList.remove('flex');
+    }
+
+    pressModal.addEventListener('click', (e) => {
+      if (e.target === pressModal) closePressModal();
+    });
+
+    // 5. High-Converting Registration Form Handling
+    const regForm = document.getElementById('registration-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    regForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('full-name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const sessionType = document.getElementById('session-type').value;
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!fullName || !phone || !emailValid) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      document.getElementById('confirmed-name').textContent = fullName;
+      document.getElementById('confirmed-type').textContent = sessionType;
+      document.getElementById('confirmed-email').textContent = email;
+      document.getElementById('confirmed-phone').textContent = phone;
+
+      regForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      regForm.reset();
+      formSuccess.classList.add('hidden');
+      regForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
